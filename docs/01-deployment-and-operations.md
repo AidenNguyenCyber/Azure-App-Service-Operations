@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Results and troubleshooting](02-results-and-troubleshooting.md) · [Command reference](03-command-reference.md)
 
-This guide follows the five tasks in my App Service lab: create the hosting environment, add staging, deploy the PHP sample, swap it into production, and test production under load. The scenario was moving an application from an older web server to managed hosting. I used a small sample app so I could concentrate on the deployment and operating steps.
+This guide follows the App Service deployment from creating the hosting environment to testing production under load. The scenario was moving an application from an older web server to managed hosting. I used a small PHP sample to work through staging, deployment, the production swap, and scaling without adding application development to the exercise.
 
 My screenshots and results are on the [results page](02-results-and-troubleshooting.md). Use your own resource names when repeating the steps below.
 
@@ -25,7 +25,7 @@ Open **App Services → Create → Web App**. The original deployment used these
 
 Keep zone redundancy at the lab's default. When rebuilding the environment, use your assigned resource group and an available app name. Select the supported PHP runtime required by your exercise, and copy the plan name Azure actually creates. The [command reference](03-command-reference.md) includes checks for the current environment.
 
-Select **Review + create → Create → Go to resource**. Check that the app is **Running**, then open **Overview → Default domain**. My initial page said the app was waiting for content. That was a useful first check: the hosting environment answered before I deployed the sample.
+Select **Review + create → Create → Go to resource**. Check that the app is **Running**, then open **Overview → Default domain**. My initial page said the app was waiting for content, confirming that the hosting environment answered before I deployed the sample.
 
 If creation is blocked by regional quota, check the deployment error and use another region approved for the lab, such as East US 2. Keep the selected app, plan, and region together in your notes so later commands target the right resources.
 
@@ -141,7 +141,7 @@ It targets staging. Inspect the production app's own scaling settings separately
 
 On the **production app**, open **Scale out (App Service plan)**, choose **Automatic**, and set **Maximum burst** to **2**. In the recorded procedure, the minimum and always-ready settings were left unchanged. Save the change and wait for confirmation.
 
-A maximum burst of two is a ceiling of two total plan instances, not two additional instances. It does not establish that the application actually scaled to two during the test. Microsoft's [automatic-scaling documentation](https://learn.microsoft.com/en-us/azure/app-service/manage-automatic-scaling) explains the plan limit and app-level settings.
+A maximum burst of two limits the plan to two total instances. Check the instance metrics separately to see whether it reached that limit during the test. Microsoft's [automatic-scaling documentation](https://learn.microsoft.com/en-us/azure/app-service/manage-automatic-scaling) explains the plan limit and app-level settings.
 
 ### The Bash mistake I corrected
 

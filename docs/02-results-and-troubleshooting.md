@@ -6,7 +6,7 @@ I deployed the PHP sample to staging, checked it there, and then swapped it into
 
 ## 1. Release through staging
 
-The first production page said the web app was waiting for content. That gave me a useful starting point: the App Service hostname was reachable before I connected the sample repository.
+The first production page said the web app was waiting for content. The App Service hostname was reachable before I connected the sample repository.
 
 I created a `staging` slot without cloning settings and configured its Deployment Center to use the public `Azure-Samples/php-docs-hello-world` repository, branch `master`. I checked the staging hostname and saw **Hello World!** before starting the swap. Staging and production had separate URLs, while both used the same App Service plan.
 
@@ -66,10 +66,10 @@ The run was named `TestRun_12/8/2026_3:03:32 PM`. Its client metrics show `Reque
 
 *The client dashboard during the test. The message above the charts says server-side metrics are not configured.*
 
-| Metric | Reading in the capture | How I interpret it |
+| Metric | Reading in the capture | What it shows |
 |---|---|---|
 | Virtual users | 50 maximum | The load rises to 50 and then levels off. |
-| Successful response time | `100.63 ms` in the Request1 P90 legend | This is the displayed percentile value in the captured view. The P90 line changes over time; it is not a completed-run summary or a claim that every request took 101 ms. |
+| Successful response time | `100.63 ms` in the Request1 P90 legend | The displayed percentile value for this view. The P90 line changes over time, and this value does not mean every request took 101 ms. Final statistics for the completed run are not shown. |
 | Requests per second | Approximately 800 at the highest visible point | This is an estimate from the graph of 10-second averages, not a measured instantaneous peak or a sustained rate for the whole run. |
 | Errors | 0 across the visible chart | No errors appear in that interval. The capture does not cover a completed run's final totals. |
 
@@ -79,9 +79,9 @@ Microsoft's [results-dashboard guide](https://learn.microsoft.com/en-us/azure/ap
 
 ## 4. What the scaling settings tell me
 
-My lab notes record automatic scaling enabled on the plan and **Maximum burst set to 2**. That defines a ceiling the plan can scale toward. It does not prove that the test caused two instances to serve requests.
+I enabled automatic scaling on the plan and set **Maximum burst to 2**. This limited the plan to two instances; I still needed instance metrics to check how it responded to the load.
 
-The distinction matters here because server-side metrics were not configured in the captured run. I can report the load level, visible response-time value, throughput curve, and error count. I cannot use those client charts alone to confirm a scale-out event.
+Server-side metrics were not configured for this run. The client charts show the load level, response-time value, throughput curve, and error count, but leave the actual instance activity unverified.
 
 On a repeat run, I would collect the production app's `AutomaticScalingInstanceCount` before and during the test, alongside its HTTP traffic and resource metrics. That count can include a prewarmed instance when one is deployed, so a value of two would still need to be interpreted correctly. See [App Service automatic scaling](https://learn.microsoft.com/en-us/azure/app-service/manage-automatic-scaling).
 

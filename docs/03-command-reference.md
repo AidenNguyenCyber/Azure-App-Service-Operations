@@ -100,7 +100,7 @@ The script has had a syntax and command review, but I have not run it against th
 
 Before starting the load test, open the production app's **Monitoring → Metrics** page and select `AutomaticScalingInstanceCount`. Use a time range that includes the period before, during, and after the test. Add App Service resources to the load test's server-side metrics view if that workflow is available.
 
-Record the configured limits and actual metric history separately. A prewarmed instance can be included in the count, so inspect what the instances were doing before saying that two were serving requests. Load-generator **Engine health** is a separate view and does not measure the app's CPU or memory.
+Record the configured limits and actual metric history separately. A prewarmed instance can be included in the count, so compare instance activity with request metrics to identify which instances served traffic. Load-generator **Engine health** is a separate view and does not measure the app's CPU or memory.
 
 For the new test, record the target URL, virtual-user target, ramp-up, duration, test status, and final result export. My notes show the 50-user plateau, but leave out some input settings needed to reproduce the exact request curve. Use the [load-test guide](https://learn.microsoft.com/en-us/azure/app-testing/load-testing/quickstart-create-and-run-load-test) when defining a new run.
 

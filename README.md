@@ -8,7 +8,7 @@ I deployed Microsoft's PHP Hello World sample to a staging slot in Azure App Ser
 
 The lab followed a migration scenario for an aging on-premises web server. I used a Linux App Service plan so I could focus on the application release, slot settings, and scaling behavior while Azure managed the underlying hosting platform.
 
-The release worked, and the load test reached **50 virtual users with zero errors in the captured interval**. I set the maximum burst to two instances. To see whether both actually served requests, I would also need the App Service instance metrics.
+The release succeeded, and the load test reached **50 virtual users with zero errors during the interval shown below**. I set the maximum burst to two instances. The saved results do not include the App Service instance metrics needed to confirm how many served requests.
 
 ## Start here
 
@@ -73,7 +73,7 @@ I checked the production hostname afterward and copied that URL for the load tes
 
 I captured the `Request1` dashboard while the test was running, with results grouped into 10-second intervals:
 
-| Metric | Visible result | How I interpret it |
+| Metric | Visible result | What it shows |
 |---|---|---|
 | Virtual users | 50 maximum | The generated load reached 50 and leveled off. |
 | Response time | 100.63 ms in the P90 legend | A reading from the displayed view, not a saved final-run summary. |
@@ -92,13 +92,13 @@ My first scaling command returned **No such file or directory**. I had copied an
 
 I replaced them with the actual resource names in quoted variables and reran the commands. The corrected commands are in the [command reference](docs/03-command-reference.md). The problem was in the Bash input; the Azure resources did not need changing.
 
-## What I took away
+## Operational considerations
 
 **Check the slot before changing anything.** The production app and staging slot have similar pages. I needed to confirm the heading and hostname before configuring deployment or collecting a result.
 
 **Use the production URL for this scaling test.** App Service automatic scaling responds to HTTP traffic on the production app; deployment-slot traffic does not drive this feature. This is also different from Azure Monitor autoscale rules based on CPU, memory, or schedules. [Microsoft's automatic scaling guide](https://learn.microsoft.com/en-us/azure/app-service/manage-automatic-scaling) explains the settings used here.
 
-**Read the dashboard in context.** Client response time, load-generator health, and App Service resource metrics answer different questions. The screenshot supports the observed client performance; it does not establish completed-run statistics, a production capacity limit, or a measured scaling event.
+**Read the dashboard in context.** Client response time, load-generator health, and App Service resource metrics answer different questions. I recorded client performance while the test was running. Final statistics, production capacity, and actual scaling would need additional measurements.
 
 **Keep a rollback path in mind.** After a swap, staging can hold the previous production content. Swapping back is a recovery option if that version is still intact. I documented the procedure, but did not record a rollback execution in this lab.
 
