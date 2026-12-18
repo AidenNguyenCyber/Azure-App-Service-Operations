@@ -1,0 +1,7 @@
+# Local configuration and fresh test exports
+.env
+.env.*
+results/
+*.publishsettings
+*.PublishSettings
+*.log
