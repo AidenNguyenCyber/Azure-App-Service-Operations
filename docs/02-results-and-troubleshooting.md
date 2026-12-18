@@ -77,7 +77,7 @@ Throughput rises and falls while the virtual-user count remains flat. Those curv
 
 Microsoft's [results-dashboard guide](https://learn.microsoft.com/en-us/azure/app-testing/load-testing/how-to-understand-test-run-results-dashboard) explains the filters, statistics, and separate client, server, and engine views.
 
-## 4. What the scaling settings tell me
+## 4. Interpreting the scaling configuration
 
 I enabled automatic scaling on the plan and set **Maximum burst to 2**. This limited the plan to two instances; I still needed instance metrics to check how it responded to the load.
 
@@ -100,7 +100,7 @@ I would also keep **Engine health** separate from the application's own health. 
 | Virtual users increase but scale-out is unclear | Confirm the production target and scaling settings, then inspect the automatic-scaling instance metric and server-side resource metrics. |
 | Latency or errors increase | Compare client metrics with application metrics and engine health. Check whether the app or the load generator is limiting the test. |
 
-## 6. What I would capture on the next run
+## 6. Additional evidence needed to verify scaling
 
 I would keep the successful deployment and swap checks, then add the final test state, duration, summary statistics, and exported results. Before starting the load, I would configure server-side monitoring and record a baseline instance count. During the run, I would compare the same time window across client responses, App Service metrics, and engine health.
 

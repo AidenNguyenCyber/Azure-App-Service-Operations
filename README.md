@@ -2,7 +2,7 @@
 
 ![Azure App Service Operations — otter managing a staging and production release](assets/azure-app-service-operations-otter-banner.png)
 
-## What I built
+## Project overview
 
 I deployed Microsoft's PHP Hello World sample to a staging slot in Azure App Service, checked it in the browser, and swapped it into production. I then configured automatic HTTP scaling and used Azure Load Testing to see how the production app responded as traffic increased.
 
@@ -10,14 +10,16 @@ The lab followed a migration scenario for an aging on-premises web server. I use
 
 The release succeeded, and the load test reached **50 virtual users with zero errors during the interval shown below**. I set the maximum burst to two instances. The saved results do not include the App Service instance metrics needed to confirm how many served requests.
 
-## Start here
+## Project documentation
 
-| If you want to… | Read this |
+The README summarizes the deployment and verified results. These files contain the step-by-step work, evidence, and commands.
+
+| Document | Contents |
 |---|---|
-| Repeat the deployment, slot swap, scaling setup, and load test | [Complete operations guide](docs/01-deployment-and-operations.md) |
-| Review the screenshots, results, and Bash error I fixed | [Results and troubleshooting](docs/02-results-and-troubleshooting.md) |
-| Reuse the corrected commands and inspect an existing deployment | [Command reference](docs/03-command-reference.md) |
-| Collect the app and plan configuration without changing it | [inspect-app-service.sh](scripts/inspect-app-service.sh) |
+| [Deployment and operations guide](docs/01-deployment-and-operations.md) | Create the web app, deploy to staging, swap to production, configure scaling, and run the load test. |
+| [Results and troubleshooting](docs/02-results-and-troubleshooting.md) | Screenshots, load-test findings, the Bash command error, and the limits of the recorded scaling evidence. |
+| [Command reference](docs/03-command-reference.md) | Commands for inspecting, configuring, and validating the App Service resources. |
+| [App Service inspection script](scripts/inspect-app-service.sh) | Read-only Bash script that reports app and hosting-plan settings. |
 
 ## Environment
 
@@ -84,13 +86,13 @@ I captured the `Request1` dashboard while the test was running, with results gro
 
 *The dashboard also says server-side metrics were not configured for this test view. Its client charts describe what the load generator experienced.*
 
-The plan's two-instance maximum was a configuration limit. To check actual scaling on a repeat run, I would capture the App Service instance metric over the same period and inspect the instance activity. `AutomaticScalingInstanceCount` can include a deployed prewarmed instance, so a count of two alone would still need interpretation. The [results page](docs/02-results-and-troubleshooting.md) explains which metrics I would collect next.
+The plan's two-instance maximum was a configuration limit. To check actual scaling on a repeat run, I would capture the App Service instance metric over the same period and inspect the instance activity. `AutomaticScalingInstanceCount` can include a deployed prewarmed instance, so a count of two alone would still need interpretation. The [results and troubleshooting guide](docs/02-results-and-troubleshooting.md) identifies the additional metrics needed to verify scaling.
 
-## The command error I fixed
+## Troubleshooting: incorrect Bash placeholders
 
 My first scaling command returned **No such file or directory**. I had copied angle-bracket placeholders from the handout into Bash. Bash treated those brackets as input/output redirection.
 
-I replaced them with the actual resource names in quoted variables and reran the commands. The corrected commands are in the [command reference](docs/03-command-reference.md). The problem was in the Bash input; the Azure resources did not need changing.
+I replaced them with the actual resource names in quoted variables and reran the commands. The corrected commands are in the [App Service command reference](docs/03-command-reference.md). The problem was in the Bash input; the Azure resources did not need changing.
 
 ## Operational considerations
 
@@ -102,9 +104,9 @@ I replaced them with the actual resource names in quoted variables and reran the
 
 **Keep a rollback path in mind.** After a swap, staging can hold the previous production content. Swapping back is a recovery option if that version is still intact. I documented the procedure, but did not record a rollback execution in this lab.
 
-## Repeating or closing the lab
+## Repeat the lab or clean up resources
 
-The [operations guide](docs/01-deployment-and-operations.md) covers staging, deployment, scaling, load testing, monitoring, and cleanup. The optional inspection script only reads the app and plan configuration.
+The [deployment and operations guide](docs/01-deployment-and-operations.md) covers staging, deployment, scaling, load testing, monitoring, and cleanup. The optional inspection script only reads the app and plan configuration.
 
 When repeating the exercise, record the load-test settings and capture App Service metrics alongside the client dashboard. When finished, remove only the disposable resources that belong to the exercise. Check whether another app uses the plan before deleting it.
 

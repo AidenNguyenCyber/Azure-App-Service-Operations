@@ -1,4 +1,4 @@
-# Command reference
+# Azure App Service command reference
 
 [Project overview](../README.md) · [Operations guide](01-deployment-and-operations.md)
 

@@ -1,4 +1,4 @@
-# Deploy, release, and load-test the web app
+# Deployment and operations guide: Azure App Service
 
 [Project overview](../README.md) · [Results and troubleshooting](02-results-and-troubleshooting.md) · [Command reference](03-command-reference.md)
 
