@@ -4,7 +4,7 @@
 
 This guide follows the App Service deployment from creating the hosting environment to testing production under load. The scenario was moving an application from an older web server to managed hosting. I used a small PHP sample to work through staging, deployment, the production swap, and scaling without adding application development to the exercise.
 
-My screenshots and results are on the [results page](02-results-and-troubleshooting.md). Use your own resource names when repeating the steps below.
+The [results and troubleshooting guide](02-results-and-troubleshooting.md) contains the screenshots and test results. Resource names in this guide are specific to my lab environment.
 
 ## 1. Create the web app and plan
 
@@ -191,4 +191,4 @@ If retaining the environment, stop any running test and record the app names, bo
 
 ---
 
-[Return to the project overview](../README.md) · [Review the results and troubleshooting](02-results-and-troubleshooting.md) · [Open the command reference](03-command-reference.md)
+[Project overview](../README.md) · [Results and troubleshooting](02-results-and-troubleshooting.md) · [Command reference](03-command-reference.md)

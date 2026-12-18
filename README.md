@@ -12,7 +12,7 @@ The release succeeded, and the load test reached **50 virtual users with zero er
 
 ## Project documentation
 
-The README summarizes the deployment and verified results. These files contain the step-by-step work, evidence, and commands.
+The supporting files contain the deployment steps, test evidence, troubleshooting, and commands.
 
 | Document | Contents |
 |---|---|
@@ -59,7 +59,7 @@ flowchart TB
 
 The slots have separate application URLs and configurations, but share the plan's compute resources. Staging gave me a place to check the new content before the swap. It was not a separate server or an access-restricted environment. See [App Service deployment slots](https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots).
 
-## The release
+## Deployment and staging-slot swap
 
 The new production app first showed its waiting-for-content page. After creating the staging slot, I enabled the SCM publishing setting required by the lab's deployment method, connected the public PHP sample repository, and confirmed **Hello World!** at the staging URL.
 
