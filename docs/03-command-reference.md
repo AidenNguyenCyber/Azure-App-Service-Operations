@@ -57,7 +57,7 @@ az appservice plan update \
   --max-elastic-worker-count 2
 ```
 
-This last block is a CLI equivalent for future use, not an additional command captured in the original run. It changes a limit; it does not show that the platform has added an instance. See the [automatic scaling instructions](https://learn.microsoft.com/en-us/azure/app-service/manage-automatic-scaling) and [plan update reference](https://learn.microsoft.com/en-us/cli/azure/appservice/plan#az-appservice-plan-update).
+I used the portal for this setting in the original run. This CLI equivalent is available for a repeat deployment. It sets the ceiling; check instance metrics separately to see whether scaling occurred. See the [automatic scaling instructions](https://learn.microsoft.com/en-us/azure/app-service/manage-automatic-scaling) and [plan update reference](https://learn.microsoft.com/en-us/cli/azure/appservice/plan#az-appservice-plan-update).
 
 ## 3. Confirm the production and staging hostnames
 
@@ -94,15 +94,15 @@ The [inspection script](../scripts/inspect-app-service.sh) reports the active su
 
 It uses `show` operations only. It does not deploy the sample, swap slots, change capacity, read publishing credentials, or start a load test. It stops on a failed CLI command so that a missing app or incorrect resource group is not silently treated as a valid result.
 
-The script was added when documenting this project. Its Bash syntax and commands were reviewed; it was not executed against the original lab subscription. Save any fresh output with the date and current resource names rather than treating it as evidence from December 8.
+The script has had a syntax and command review, but I have not run it against the lab subscription. Save its output with the date and resource names when you use it.
 
-## 5. Collect the missing scaling evidence on a repeat run
+## 5. Check scaling on the next run
 
 Before starting the load test, open the production app's **Monitoring → Metrics** page and select `AutomaticScalingInstanceCount`. Use a time range that includes the period before, during, and after the test. Add App Service resources to the load test's server-side metrics view if that workflow is available.
 
 Record the configured limits and actual metric history separately. A prewarmed instance can be included in the count, so inspect what the instances were doing before saying that two were serving requests. Load-generator **Engine health** is a separate view and does not measure the app's CPU or memory.
 
-For the new test, record the target URL, virtual-user target, ramp-up, duration, test status, and final result export. The original notes preserve the observed 50-user plateau, but not every input setting needed to reproduce the exact request curve. Use the [load-test guide](https://learn.microsoft.com/en-us/azure/app-testing/load-testing/quickstart-create-and-run-load-test) when defining a new run.
+For the new test, record the target URL, virtual-user target, ramp-up, duration, test status, and final result export. My notes show the 50-user plateau, but leave out some input settings needed to reproduce the exact request curve. Use the [load-test guide](https://learn.microsoft.com/en-us/azure/app-testing/load-testing/quickstart-create-and-run-load-test) when defining a new run.
 
 ## References
 

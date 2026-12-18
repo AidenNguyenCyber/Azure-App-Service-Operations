@@ -8,7 +8,7 @@ I deployed Microsoft's PHP Hello World sample to a staging slot in Azure App Ser
 
 The lab followed a migration scenario for an aging on-premises web server. I used a Linux App Service plan so I could focus on the application release, slot settings, and scaling behavior while Azure managed the underlying hosting platform.
 
-The release worked, and the captured load-test interval reached **50 virtual users with zero visible errors**. The most useful lesson was separating a setting from a measured result: I configured a maximum burst of two instances, but the client-side dashboard did not establish that two instances actually served requests.
+The release worked, and the load test reached **50 virtual users with zero errors in the captured interval**. I set the maximum burst to two instances. To see whether both actually served requests, I would also need the App Service instance metrics.
 
 ## Start here
 
@@ -71,7 +71,7 @@ I checked the production hostname afterward and copied that URL for the load tes
 
 ## What the load test showed
 
-The retained screenshot is a running dashboard view for `Request1`, grouped into 10-second intervals. It shows:
+I captured the `Request1` dashboard while the test was running, with results grouped into 10-second intervals:
 
 | Metric | Visible result | How I interpret it |
 |---|---|---|
@@ -84,13 +84,13 @@ The retained screenshot is a running dashboard view for `Request1`, grouped into
 
 *The dashboard also says server-side metrics were not configured for this test view. Its client charts describe what the load generator experienced.*
 
-The plan's two-instance maximum was a configuration limit. To check actual scaling on a repeat run, I would capture the App Service instance metric over the same period and inspect the instance activity. `AutomaticScalingInstanceCount` can include a deployed prewarmed instance, so a count of two alone would still need interpretation. The [results page](docs/02-results-and-troubleshooting.md) explains that distinction without treating it as a failed load test.
+The plan's two-instance maximum was a configuration limit. To check actual scaling on a repeat run, I would capture the App Service instance metric over the same period and inspect the instance activity. `AutomaticScalingInstanceCount` can include a deployed prewarmed instance, so a count of two alone would still need interpretation. The [results page](docs/02-results-and-troubleshooting.md) explains which metrics I would collect next.
 
 ## The command error I fixed
 
 My first scaling command returned **No such file or directory**. I had copied angle-bracket placeholders from the handout into Bash. Bash treated those brackets as input/output redirection.
 
-I replaced them with the actual resource names in quoted variables and reran the commands. The corrected blocks are preserved in the [command reference](docs/03-command-reference.md). This was a shell-input problem, so changing the Azure resources would not have addressed it.
+I replaced them with the actual resource names in quoted variables and reran the commands. The corrected commands are in the [command reference](docs/03-command-reference.md). The problem was in the Bash input; the Azure resources did not need changing.
 
 ## What I took away
 
@@ -104,13 +104,13 @@ I replaced them with the actual resource names in quoted variables and reran the
 
 ## Repeating or closing the lab
 
-The [operations guide](docs/01-deployment-and-operations.md) preserves all five tasks from the original lab, including the staging minimum command, the load-test creation steps, monitoring, stopping the run, and cleanup. The optional inspection script was added for future review and does not deploy code, swap slots, alter scaling, or start a load test.
+The [operations guide](docs/01-deployment-and-operations.md) covers staging, deployment, scaling, load testing, monitoring, and cleanup. The optional inspection script only reads the app and plan configuration.
 
-When repeating the exercise, record the load-test settings and capture App Service metrics alongside the client dashboard. When finished, remove only the disposable resources that belong to the exercise. Keeping an App Service plan or a test resource after the lab should be an intentional choice.
+When repeating the exercise, record the load-test settings and capture App Service metrics alongside the client dashboard. When finished, remove only the disposable resources that belong to the exercise. Check whether another app uses the plan before deleting it.
 
 ## References
 
-This project is based on my **AZ104 Lab 09a — Implement Web Apps** record and its two original portal captures. The PHP application comes from Microsoft's sample repository.
+This project follows **AZ104 Lab 09a: Implement Web Apps**. The screenshots are from my December 8 run, and the PHP application comes from Microsoft's sample repository.
 
 - [PHP Hello World sample](https://github.com/Azure-Samples/php-docs-hello-world)
 - [Deployment slots and swap behavior](https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots)

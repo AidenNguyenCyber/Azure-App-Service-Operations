@@ -4,7 +4,7 @@
 
 This guide follows the five tasks in my App Service lab: create the hosting environment, add staging, deploy the PHP sample, swap it into production, and test production under load. The scenario was moving an application from an older web server to managed hosting. I used a small sample app so I could concentrate on the deployment and operating steps.
 
-The original run is recorded on the [results page](02-results-and-troubleshooting.md). The instructions here also explain how to repeat it with new resource names.
+My screenshots and results are on the [results page](02-results-and-troubleshooting.md). Use your own resource names when repeating the steps below.
 
 ## 1. Create the web app and plan
 
@@ -94,7 +94,7 @@ Open **production → Overview → Default domain** and verify `Hello World!`. C
 
 ### Rollback option
 
-If a repeat release fails its checks and staging still contains the previous working production version, swap the same two slots again to restore that version. Check the current contents and slot-specific settings before doing so. This is the rollback procedure to use when needed; the recorded lab shows the successful release swap, not a separate rollback test.
+If a repeat release fails its checks and staging still contains the previous working production version, swap the same two slots again to restore that version. Check the current contents and slot-specific settings before doing so. I completed the release swap in this lab. I did not record a rollback test.
 
 ## 5. Configure automatic scaling
 
@@ -135,7 +135,7 @@ az webapp update \
   --minimum-elastic-instance-count 1
 ```
 
-It targets staging. Inspect the production app's own scaling settings separately; the staging command does not establish the production minimum. More importantly, traffic sent directly to a deployment slot does not drive App Service automatic scaling. The load test must use production.
+It targets staging. Inspect the production app's own scaling settings separately; the staging command does not establish the production minimum. Traffic sent directly to a deployment slot does not drive App Service automatic scaling. The load test must use production.
 
 ### Set the maximum burst
 
@@ -159,7 +159,7 @@ Select **Review + create → Create**, then open the new resource. Creating the 
 
 On the load-testing resource's **Overview → Get started** page, choose the option to create a test by adding HTTP requests. Add a request on the **Test plan** tab. If the current portal opens the basic single-URL form instead, enable its advanced settings to expose the request list.
 
-Paste the complete **production** HTTPS URL and use the sample app's home page. Check the hostname against the production app's Overview page; do not use the staging endpoint. Review the configured virtual users, ramp-up, and duration before starting. The retained dashboard reaches **50 virtual users**; my notes do not preserve every original load-configuration field, so record those choices explicitly in a new run.
+Paste the complete **production** HTTPS URL and use the sample app's home page. Check the hostname against the production app's Overview page; do not use the staging endpoint. Review the configured virtual users, ramp-up, and duration before starting. My dashboard reached **50 virtual users**, but I did not record every load-test setting. Save those choices when starting a new run.
 
 Create the test and open the newest entry under **Test runs**. The recorded run was `TestRun_12/8/2026_3:03:32 PM`. The current [HTTP load-test quickstart](https://learn.microsoft.com/en-us/azure/app-testing/load-testing/quickstart-create-and-run-load-test) covers both the single-URL and multiple-request forms.
 
@@ -179,7 +179,7 @@ Once all four client-side charts contain data, capture them together with the se
 
 ## 7. Interpret the recorded results
 
-The visible test interval reached 50 virtual users, showed zero errors, and displayed a P90 successful-response time of **100.63 ms**. Throughput varied; the estimated peak was about **800 requests per second** in the chart's 10-second averages. The [results page](02-results-and-troubleshooting.md) keeps the readings with their evidence and explains their limits.
+The visible test interval reached 50 virtual users, showed zero errors, and displayed a P90 successful-response time of **100.63 ms**. Throughput varied; the estimated peak was about **800 requests per second** in the chart's 10-second averages. The [results page](02-results-and-troubleshooting.md) shows the dashboard and explains the readings.
 
 The test capture did not include server-side metrics, so it does not confirm two traffic-serving instances. On a repeat run, compare **App Service → Monitoring → Metrics → AutomaticScalingInstanceCount** before and during load. That metric can include a deployed prewarmed instance; interpret the count with the request and resource metrics rather than assuming every counted instance served requests.
 

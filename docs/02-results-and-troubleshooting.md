@@ -14,12 +14,12 @@ The swap capture shows the following state:
 
 | Slot | Status | Configured traffic allocation |
 |---|---|---|
-| `webapp68158070` — production | Running | 100% |
+| `webapp68158070` (production) | Running | 100% |
 | `webapp68158070-staging` | Running | 0% |
 
 ![Deployment slots and the successful staging-to-production swap notification](../images/01-successful-slot-swap.webp)
 
-*Evidence E01: Azure reports that staging and production were successfully swapped. Both slots are running, with production retaining the ordinary traffic allocation.*
+*The swap succeeded. Both slots are running, with the configured traffic allocation still assigned to production.*
 
 The release changed the content served by the production hostname. I then used the production default domain for the load test. The `0%` beside staging describes its configured traffic allocation; it does not mean the staging URL has been removed or cannot be opened directly.
 
@@ -64,7 +64,7 @@ The run was named `TestRun_12/8/2026_3:03:32 PM`. Its client metrics show `Reque
 
 ![Azure Load Testing client dashboard showing 50 virtual users and the response-time, throughput, and error charts](../images/02-load-test-client-metrics.webp)
 
-*Evidence E02: the original client-metrics dashboard. The banner above the charts also states that server-side metrics are not configured.*
+*The client dashboard during the test. The message above the charts says server-side metrics are not configured.*
 
 | Metric | Reading in the capture | How I interpret it |
 |---|---|---|
@@ -74,8 +74,6 @@ The run was named `TestRun_12/8/2026_3:03:32 PM`. Its client metrics show `Reque
 | Errors | 0 across the visible chart | No errors appear in that interval. The capture does not cover a completed run's final totals. |
 
 Throughput rises and falls while the virtual-user count remains flat. Those curves describe what happened at the client. They do not identify the cause of each change or show how many App Service instances were handling requests.
-
-The original Word report included a redrawn version of these curves for readability. This repository uses the original dashboard capture as the evidence.
 
 Microsoft's [results-dashboard guide](https://learn.microsoft.com/en-us/azure/app-testing/load-testing/how-to-understand-test-run-results-dashboard) explains the filters, statistics, and separate client, server, and engine views.
 
@@ -106,6 +104,6 @@ I would also keep **Engine health** separate from the application's own health. 
 
 I would keep the successful deployment and swap checks, then add the final test state, duration, summary statistics, and exported results. Before starting the load, I would configure server-side monitoring and record a baseline instance count. During the run, I would compare the same time window across client responses, App Service metrics, and engine health.
 
-That would let me answer two separate questions with the right evidence: **how did the application respond to the load, and what did the platform do to handle it?** The current record answers the first for the visible interval and documents the scaling configuration used for the experiment.
+Those metrics would let me compare the application response with the platform's scaling activity. This run shows the client response during the visible interval and the scaling settings I used.
 
 The complete sequence, including stopping the test and cleaning up the lab resources, is in the [deployment and operations guide](01-deployment-and-operations.md).
